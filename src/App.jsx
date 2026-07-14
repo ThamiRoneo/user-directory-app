@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useUsers } from "./hooks/useUsers";
 import { SearchBar } from "./components/SearchBar";
 import { UserList } from "./components/UserList";
+import { AddUserForm } from "./components/AddUserForm";
 
 function App() {
   const { users, setUsers, isLoading, error } = useUsers();
@@ -13,6 +14,10 @@ function App() {
       user.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
   }, [users, searchTerm]);
+
+  const handleAddUser = (newUser) => {
+    setUsers([newUser, ...users]);
+  };
 
   return (
     <div className="min-h-screen bg-bg">
@@ -27,7 +32,8 @@ function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-8 space-y-6">
+          <main className="mx-auto max-w-5xl px-4 py-8 space-y-6">
+              <AddUserForm onAddUser={handleAddUser} />
         <SearchBar value={searchTerm} onChange={setSearchTerm} />
         <UserList users={filteredUsers} isLoading={isLoading} error={error} />
       </main>
