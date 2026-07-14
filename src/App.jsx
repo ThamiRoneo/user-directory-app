@@ -28,7 +28,7 @@ function App() {
       </header>
 
       <main className="mx-auto max-w-5xl px-4 py-8 space-y-6">
-        <SearchBar />
+        <SearchBar value={searchTerm} onChange={setSearchTerm} />
         <UserList users={filteredUsers} isLoading={isLoading} error={error} />
       </main>
     </div>
