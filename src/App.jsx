@@ -17,7 +17,7 @@ function App() {
       </header>
 
       <main className="mx-auto max-w-5xl px-4 py-8 space-y-6">
-        <UserList users={filteredUsers} isLoading={isLoading} error={error} />
+        <UserList  />
       </main>
     </div>
   );

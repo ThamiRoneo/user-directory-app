@@ -1,1 +1,26 @@
-@import 'tailwindcss';
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-bg: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-navy-900: #16233f;
+  --color-navy-700: #1b2a4a;
+  --color-teal-600: #24806f;
+  --color-teal-500: #2f9e8f;
+  --color-teal-100: #e2f3f0;
+  --color-slate-500: #64748b;
+  --color-slate-300: #cbd5e1;
+  --color-slate-200: #e2e8f0;
+  --color-danger-600: #c0392b;
+}
+
+body {
+  background-color: var(--color-bg);
+  font-family: var(--font-body);
+  color: var(--color-navy-900);
+}
