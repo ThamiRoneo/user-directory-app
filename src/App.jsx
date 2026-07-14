@@ -1,9 +1,18 @@
 import { useMemo, useState } from "react";
 import { useUsers } from "./hooks/useUsers";
+import { SearchBar } from "./components/SearchBar";
 import { UserList } from "./components/UserList";
 
 function App() {
   const { users, setUsers, isLoading, error } = useUsers();
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const filteredUsers = useMemo(() => {
+    if (!searchTerm) return users;
+    return users.filter(user =>
+      user.name.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }, [users, searchTerm]);
 
   return (
     <div className="min-h-screen bg-bg">
@@ -19,6 +28,7 @@ function App() {
       </header>
 
       <main className="mx-auto max-w-5xl px-4 py-8 space-y-6">
+        <SearchBar />
         <UserList users={filteredUsers} isLoading={isLoading} error={error} />
       </main>
     </div>
@@ -26,4 +36,3 @@ function App() {
 }
 
 export default App;
-<div className="mx-auto max-w-5xl px-4 py-6">
