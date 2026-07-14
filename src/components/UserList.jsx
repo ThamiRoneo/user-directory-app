@@ -1,3 +1,5 @@
+import { UserCard } from "./UserCard";
+
 export function UserList({ users, isLoading, error }) {
   if (isLoading) {
     return (
